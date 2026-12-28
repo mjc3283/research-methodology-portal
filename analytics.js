@@ -23,7 +23,6 @@
     if(btn){
       const t=label(btn).toLowerCase();
       if(btn.id.endsWith("_check") || /quiz|check answer|submit answer|check response/.test(t)) send("quiz_attempt");
-      if(btn.id==="completeBtn" || /mark.*complete|complete lesson|finish lesson/.test(t)) send("lesson_complete");
     }
   },true);
   setInterval(function(){
