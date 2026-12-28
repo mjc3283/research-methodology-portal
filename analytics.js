@@ -16,20 +16,31 @@
   function label(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim().slice(0,180)}
   document.addEventListener("click",function(e){
     const lesson=e.target.closest(".lesson-link");
-    if(lesson){currentLesson=label(lesson);send("lesson_open");return}
+    if(lesson){const wrap=lesson.closest(".module");const mn=wrap&&wrap.querySelector(".module-name");if(mn)currentModule=label(mn);currentLesson=label(lesson).replace(/^✓\\s*/,"");send("lesson_open");return}
     const module=e.target.closest(".module button");
-    if(module){currentModule=label(module);send("module_open");return}
+    if(module){const mn=module.querySelector(".module-name");currentModule=label(mn)||label(module);send("module_open");return}
     const btn=e.target.closest("button");
     if(btn){
       const t=label(btn).toLowerCase();
-      if(/quiz|check answer|submit answer|check response/.test(t)) send("quiz_attempt");
-      if(/mark.*complete|complete lesson|finish lesson/.test(t)) send("lesson_complete");
+      if(btn.id.endsWith("_check") || /quiz|check answer|submit answer|check response/.test(t)) send("quiz_attempt");
+      if(btn.id==="completeBtn" || /mark.*complete|complete lesson|finish lesson/.test(t)) send("lesson_complete");
     }
   },true);
   setInterval(function(){
     if(document.visibilityState==="visible"){seconds+=15;send("heartbeat",{duration_seconds:15})}
   },15000);
   ["pointerdown","keydown","scroll","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{lastActivity=Date.now()},{passive:true}));
+  try{
+    const originalSet=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      const before=localStorage.getItem(key);
+      const result=originalSet.call(this,key,value);
+      if(this===localStorage && (key==="rmCompleted" || key==="rmModulePassed")){
+        try{const oldCount=JSON.parse(before||"[]").length;const newCount=JSON.parse(value||"[]").length;if(newCount>oldCount)send(key==="rmCompleted"?"lesson_complete":"module_complete")}catch(e){}
+      }
+      return result;
+    };
+  }catch(e){}
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden" && seconds>0){send("session_end");seconds=0}});
   window.addEventListener("pagehide",function(){if(seconds>0)send("session_end")});
 })();
