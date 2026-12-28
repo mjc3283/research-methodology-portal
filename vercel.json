@@ -1,19 +1,13 @@
 {
   "headers": [
-    {
-      "source": "/portal.html",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/html; charset=utf-8"
-        }
-      ]
-    }
+    {"source":"/portal.html","headers":[{"key":"Content-Type","value":"text/html; charset=utf-8"}]},
+    {"source":"/managerial-statistics.html","headers":[{"key":"Content-Type","value":"text/html; charset=utf-8"}]}
   ],
   "rewrites": [
-    {
-      "source": "/admin",
-      "destination": "/admin.html"
-    }
+    {"source":"/admin","destination":"/admin.html"},
+    {"source":"/rm","destination":"/portal.html"},
+    {"source":"/rm/","destination":"/portal.html"},
+    {"source":"/ms","destination":"/managerial-statistics.html"},
+    {"source":"/ms/","destination":"/managerial-statistics.html"}
   ]
 }
