@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS learning_events (
   id BIGSERIAL PRIMARY KEY,
   visitor_hash CHAR(64) NOT NULL,
   session_hash CHAR(64) NOT NULL,
-  event_type VARCHAR(32) NOT NULL CHECK (event_type IN ('page_view','module_open','lesson_open','quiz_attempt','lesson_complete','session_end','heartbeat')),
+  event_type VARCHAR(32) NOT NULL CHECK (event_type IN ('page_view','module_open','lesson_open','quiz_attempt','lesson_complete','module_complete','session_end','heartbeat')),
   page VARCHAR(120) NOT NULL DEFAULT '',
   module_name VARCHAR(180) NOT NULL DEFAULT '',
   lesson_name VARCHAR(180) NOT NULL DEFAULT '',
