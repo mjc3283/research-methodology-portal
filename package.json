@@ -1,0 +1,9 @@
+{
+  "name": "research-methodology-portal",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Research Methodology portal with isolated anonymous learning analytics",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}
