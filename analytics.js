@@ -27,9 +27,9 @@
     }
   },true);
   setInterval(function(){
-    if(document.visibilityState==="visible" && Date.now()-lastActivity<45000){seconds+=15;send("heartbeat",{duration_seconds:15})}
+    if(document.visibilityState==="visible"){seconds+=15;send("heartbeat",{duration_seconds:15})}
   },15000);
   ["pointerdown","keydown","scroll","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{lastActivity=Date.now()},{passive:true}));
-  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden" && seconds>0){send("session_end",{duration_seconds:seconds});seconds=0}});
-  window.addEventListener("pagehide",function(){if(seconds>0)send("session_end",{duration_seconds:seconds})});
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden" && seconds>0){send("session_end");seconds=0}});
+  window.addEventListener("pagehide",function(){if(seconds>0)send("session_end")});
 })();
