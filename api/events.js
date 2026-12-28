@@ -4,7 +4,7 @@ module.exports=async function handler(req,res){
   if(!method(req,res,["POST"])) return;
   try {
     const body=typeof req.body==="string"?JSON.parse(req.body||"{}"):(req.body||{});
-    const allowed=new Set(["page_view","module_open","lesson_open","quiz_attempt","lesson_complete","session_end","heartbeat"]);
+    const allowed=new Set(["page_view","module_open","lesson_open","quiz_attempt","lesson_complete","module_complete","session_end","heartbeat"]);
     if(!allowed.has(body.event_type)) return json(res,400,{error:"Invalid event"});
     const rawId=String(body.visitor_id||"");
     const rawSession=String(body.session_id||"");
